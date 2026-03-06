@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Task Manager</title>
+</head>
+
+<body>
+
+    <h2>Task Manager</h2>
+
+    <input id="taskInput" placeholder="Enter task">
+    <button onclick="createTask()">Add Task</button>
+
+    <ul id="tasks"></ul>
+
+    <script>
+
+        const API = "http://127.0.0.1:8000"
+        let token = ""
+
+        async function login() {
+
+            const res = await fetch(API + "/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "username=test@gmail.com&password=123456"
+            })
+
+            const data = await res.json()
+            token = data.access_token
+
+            loadTasks()
+
+        }
+
+        async function createTask() {
+
+            const title = document.getElementById("taskInput").value
+
+            await fetch(API + "/tasks", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({ title: title })
+            })
+
+            loadTasks()
+
+        }
+
+        async function loadTasks() {
+
+            const res = await fetch(API + "/tasks", {
+                headers: { "Authorization": "Bearer " + token }
+            })
+
+            const data = await res.json()
+
+            const list = document.getElementById("tasks")
+
+            list.innerHTML = ""
+
+            data.forEach(t => {
+                list.innerHTML += `<li>${t.title}</li>`
+            })
+
+        }
+
+        login()
+
+    </script>
+
+</body>
+
+</html>
