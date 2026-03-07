@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
@@ -20,14 +19,12 @@
             align-items: flex-start;
             padding: 40px 0;
             background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
-            overflow-y: auto;
             color: white;
         }
 
-        /* APP CARD */
-
         .app {
             width: 460px;
+            max-width: 95%;
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(18px);
             border-radius: 18px;
@@ -35,16 +32,10 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
-        /* TITLE */
-
         h1 {
             text-align: center;
             margin-bottom: 22px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
         }
-
-        /* INPUT AREA */
 
         .input-area {
             display: flex;
@@ -59,11 +50,8 @@
             border: none;
             outline: none;
             background: #e2e8f0;
-            font-size: 14px;
             color: #111;
         }
-
-        /* ADD BUTTON */
 
         .add-btn {
             background: linear-gradient(135deg, #06b6d4, #0ea5e9);
@@ -71,18 +59,8 @@
             padding: 12px 18px;
             border-radius: 10px;
             cursor: pointer;
-            font-weight: 600;
             color: white;
-            transition: 0.25s;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
-
-        .add-btn:hover {
-            transform: translateY(-1px);
-            background: linear-gradient(135deg, #0891b2, #0284c7);
-        }
-
-        /* FILTERS */
 
         .filters {
             display: flex;
@@ -94,18 +72,10 @@
             padding: 6px 12px;
             border: none;
             border-radius: 6px;
-            cursor: pointer;
             background: #334155;
             color: white;
-            font-size: 13px;
-            transition: 0.2s;
+            cursor: pointer;
         }
-
-        .filters button:hover {
-            background: #475569;
-        }
-
-        /* TASK LIST */
 
         ul {
             list-style: none;
@@ -116,8 +86,6 @@
             overflow-y: auto;
         }
 
-        /* TASK ITEM */
-
         li {
             display: flex;
             justify-content: space-between;
@@ -126,69 +94,32 @@
             padding: 12px;
             border-radius: 10px;
             margin-bottom: 10px;
-            transition: 0.2s;
         }
-
-        li:hover {
-            background: rgba(255, 255, 255, 0.18);
-        }
-
-        /* TASK TEXT */
-
-        .task-title {
-            flex: 1;
-            font-weight: 500;
-            color: white;
-        }
-
-        /* ACTION BUTTONS */
 
         .actions {
             display: flex;
             gap: 6px;
         }
 
-        .actions button {
-            border: none;
-            padding: 6px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-            color: white;
-            transition: 0.2s;
-        }
-
-        /* VIEW */
-
         .view {
             background: #3b82f6;
         }
-
-        .view:hover {
-            background: #2563eb;
-        }
-
-        /* COMPLETE */
 
         .complete {
             background: #22c55e;
         }
 
-        .complete:hover {
-            background: #16a34a;
-        }
-
-        /* DELETE */
-
         .delete {
             background: #ef4444;
         }
 
-        .delete:hover {
-            background: #dc2626;
+        .actions button {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
         }
-
-        /* PAGINATION */
 
         .pagination {
             display: flex;
@@ -205,12 +136,6 @@
             cursor: pointer;
         }
 
-        .pagination button:hover {
-            background: #475569;
-        }
-
-        /* LOGOUT */
-
         .logout {
             margin-top: 18px;
             width: 100%;
@@ -220,14 +145,8 @@
             border-radius: 10px;
             color: white;
             cursor: pointer;
-            font-weight: 500;
-        }
-
-        .logout:hover {
-            background: #000;
         }
     </style>
-
 </head>
 
 <body>
@@ -237,7 +156,7 @@
         <h1>🚀 Task Manager</h1>
 
         <div class="input-area">
-            <input id="task" placeholder="Enter new task...">
+            <input id="task" placeholder="Enter new task..." required>
             <button class="add-btn" onclick="createTask()">Add</button>
         </div>
 

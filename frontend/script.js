@@ -24,6 +24,9 @@ async function register() {
     })
 
     alert("Registered successfully")
+    // 🔹 clear any old token
+    localStorage.removeItem("token")
+
     window.location = "/"
 }
 
@@ -48,6 +51,11 @@ async function login() {
     })
 
     const data = await res.json()
+
+    if (!data.access_token) {
+        alert(data.detail || "Login failed")
+        return
+    }
 
     localStorage.setItem("token", data.access_token)
     token = data.access_token
@@ -93,7 +101,19 @@ async function loadTasks() {
         }
     })
 
+    // 🔹 FIX: handle unauthorized response
+    if (res.status === 401) {
+        logout()
+        return
+    }
+
     const data = await res.json()
+
+    // 🔹 FIX: prevent crash if response is not an array
+    if (!Array.isArray(data)) {
+        console.error("Unexpected response:", data)
+        return
+    }
 
     const list = document.getElementById("tasks")
     list.innerHTML = ""
