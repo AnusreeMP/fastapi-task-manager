@@ -1,5 +1,4 @@
-const API = "http://localhost:8000"
-
+const API = window.location.origin
 let token = localStorage.getItem("token")
 
 let currentPage = 1
