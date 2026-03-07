@@ -3,6 +3,9 @@ from sqlalchemy.orm import Session
 from ..models import Task
 from ..schemas import TaskCreate
 from ..dependencies import get_db, get_current_user
+from typing import Optional
+from fastapi import Query
+
 
 router = APIRouter()
 
@@ -22,20 +25,55 @@ def create_task(task: TaskCreate, db: Session = Depends(get_db), user=Depends(ge
 
 
 @router.get("/tasks")
-def get_tasks(db: Session = Depends(get_db), user=Depends(get_current_user)):
+def get_tasks(
+    completed: Optional[bool] = Query(None),
+    page: int = 1,
+    limit: int = 5,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user)
+):
 
-    return db.query(Task).filter(Task.user_id == user.id).all()
+    query = db.query(Task).filter(Task.user_id == user.id)
 
+    # filtering
+    if completed is not None:
+        query = query.filter(Task.completed == completed)
 
-@router.put("/tasks/{task_id}")
-def mark_complete(task_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    # pagination
+    offset = (page - 1) * limit
 
-    task = db.query(Task).filter(Task.id == task_id, Task.user_id == user.id).first()
+    tasks = query.offset(offset).limit(limit).all()
+
+    return tasks
+
+@router.get("/tasks/{task_id}")
+def get_task(task_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+
+    task = db.query(Task).filter(
+        Task.id == task_id,
+        Task.user_id == user.id
+    ).first()
+
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+    return task
+
+@router.put("/tasks/{task_id}/complete")
+def complete_task(task_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+
+    task = db.query(Task).filter(
+        Task.id == task_id,
+        Task.user_id == user.id
+    ).first()
+
+    if not task:
+        raise HTTPException(status_code=404, detail="Task not found")
 
     task.completed = True
     db.commit()
 
-    return {"message": "Task completed"}
+    return {"message": "Task marked as completed"}
 
 
 @router.delete("/tasks/{task_id}")

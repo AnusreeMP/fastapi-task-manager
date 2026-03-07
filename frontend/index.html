@@ -1,77 +1,264 @@
 <!DOCTYPE html>
+
 <html>
 
 <head>
     <title>Task Manager</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+            overflow-y: auto;
+            color: white;
+        }
+
+        /* APP CARD */
+
+        .app {
+            width: 460px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* TITLE */
+
+        h1 {
+            text-align: center;
+            margin-bottom: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* INPUT AREA */
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: #e2e8f0;
+            font-size: 14px;
+            color: #111;
+        }
+
+        /* ADD BUTTON */
+
+        .add-btn {
+            background: linear-gradient(135deg, #06b6d4, #0ea5e9);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: white;
+            transition: 0.25s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #0891b2, #0284c7);
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .filters button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #334155;
+            color: white;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .filters button:hover {
+            background: #475569;
+        }
+
+        /* TASK LIST */
+
+        ul {
+            list-style: none;
+        }
+
+        #tasks {
+            max-height: 380px;
+            overflow-y: auto;
+        }
+
+        /* TASK ITEM */
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        li:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* TASK TEXT */
+
+        .task-title {
+            flex: 1;
+            font-weight: 500;
+            color: white;
+        }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .actions button {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            color: white;
+            transition: 0.2s;
+        }
+
+        /* VIEW */
+
+        .view {
+            background: #3b82f6;
+        }
+
+        .view:hover {
+            background: #2563eb;
+        }
+
+        /* COMPLETE */
+
+        .complete {
+            background: #22c55e;
+        }
+
+        .complete:hover {
+            background: #16a34a;
+        }
+
+        /* DELETE */
+
+        .delete {
+            background: #ef4444;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .pagination button {
+            background: #334155;
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pagination button:hover {
+            background: #475569;
+        }
+
+        /* LOGOUT */
+
+        .logout {
+            margin-top: 18px;
+            width: 100%;
+            background: #020617;
+            padding: 11px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .logout:hover {
+            background: #000;
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <h2>Task Manager</h2>
+    <div class="app">
 
-    <input id="taskInput" placeholder="Enter task">
-    <button onclick="createTask()">Add Task</button>
+        <h1>🚀 Task Manager</h1>
 
-    <ul id="tasks"></ul>
+        <div class="input-area">
+            <input id="task" placeholder="Enter new task...">
+            <button class="add-btn" onclick="createTask()">Add</button>
+        </div>
 
-    <script>
+        <div class="filters">
+            <button onclick="filterTasks('all')">All</button>
+            <button onclick="filterTasks(true)">Completed</button>
+            <button onclick="filterTasks(false)">Pending</button>
+        </div>
 
-        const API = "http://127.0.0.1:8000"
-        let token = ""
+        <ul id="tasks"></ul>
 
-        async function login() {
+        <div class="pagination">
+            <button onclick="prevPage()">Previous</button>
+            <button onclick="nextPage()">Next</button>
+        </div>
 
-            const res = await fetch(API + "/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: "username=test@gmail.com&password=123456"
-            })
+        <button class="logout" onclick="logout()">Logout</button>
 
-            const data = await res.json()
-            token = data.access_token
+    </div>
 
-            loadTasks()
-
-        }
-
-        async function createTask() {
-
-            const title = document.getElementById("taskInput").value
-
-            await fetch(API + "/tasks", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": "Bearer " + token
-                },
-                body: JSON.stringify({ title: title })
-            })
-
-            loadTasks()
-
-        }
-
-        async function loadTasks() {
-
-            const res = await fetch(API + "/tasks", {
-                headers: { "Authorization": "Bearer " + token }
-            })
-
-            const data = await res.json()
-
-            const list = document.getElementById("tasks")
-
-            list.innerHTML = ""
-
-            data.forEach(t => {
-                list.innerHTML += `<li>${t.title}</li>`
-            })
-
-        }
-
-        login()
-
-    </script>
+    <script src="/static/script.js"></script>
 
 </body>
 
